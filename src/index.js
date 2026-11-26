@@ -5,6 +5,7 @@ import { isAdmin, mayUseAi } from "./access.js";
 import { checkAlerts, checkSchedule } from "./calendar/news.js";
 import { checkCards } from "./cards.js";
 import { checkReview } from "./review.js";
+import { syncHyperprop } from "./hyperprop.js";
 import { checkMilestones } from "./milestones.js";
 import { checkSessions } from "./sessions.js";
 import { checkJobs } from "./jobs.js";
@@ -61,6 +62,8 @@ client.once(Events.ClientReady, async () => {
   every(15_000, "schedule", async () => { const { config } = await settings(); if (!config.paused) { await checkSchedule(client); await checkCards(client); await checkReview(client); } });
   every(120_000, "milestones", async () => { const { config } = await settings(); if (!config.paused) await checkMilestones(client); });
   every(4_000, "jobs", () => checkJobs(client));
+  every(15 * 60_000, "hyperprop", () => syncHyperprop()); // HyperProp trades into the journal, even when the app is closed
+  setTimeout(() => void syncHyperprop().catch(e => console.warn("hyperprop:", e?.message ?? e)), 60_000);
   every(1_000, "later", () => tickJobs(client, runLater)); // what the owner asked to happen at a time or after a delay
   every(30_000, "status", () => heartbeat(client));
   every(3_000, "juice", () => pollJuice()); // FinancialJuice headlines for the app's live wire (a new one reaches the page within seconds)
