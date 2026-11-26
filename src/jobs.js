@@ -3,6 +3,7 @@ import { deliver, picturePost } from "./post.js";
 import { svgToPng, fonts } from "./render.js";
 import { postToday, postTomorrow, postWeek } from "./calendar/news.js";
 import { postCard } from "./cards.js";
+import { postReview } from "./review.js";
 import { events, pick } from "./calendar/feed.js";
 import { alertCard } from "./calendar/visuals.js";
 import { mentions } from "./access.js";
@@ -18,6 +19,7 @@ const RUNNERS = {
   "cards.daily": c => postCard(c, "daily", { force: true }),
   "cards.weekly": c => postCard(c, "weekly", { force: true }),
   "cards.monthly": c => postCard(c, "monthly", { force: true }),
+  "cards.review": c => postReview(c, { force: true }),
   "news.alert": async (c, cfg) => {
     const list = pick(await events(), cfg.news).filter(e => e.at.toMillis() > Date.now() && !e.allDay);
     if (!list.length) { await log("news.alert", { note: "no upcoming release to preview" }, false); return 0; }

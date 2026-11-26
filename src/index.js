@@ -4,6 +4,7 @@ import { settings, log } from "./store.js";
 import { isAdmin, mayUseAi } from "./access.js";
 import { checkAlerts, checkSchedule } from "./calendar/news.js";
 import { checkCards } from "./cards.js";
+import { checkReview } from "./review.js";
 import { checkMilestones } from "./milestones.js";
 import { checkSessions } from "./sessions.js";
 import { checkJobs } from "./jobs.js";
@@ -57,7 +58,7 @@ client.once(Events.ClientReady, async () => {
   setInterval(() => void ensureLink(), 10 * 60_000);
   void import("./brain/sync.js").then(m => m.start()).catch(e => console.warn("memory sync:", e?.message ?? e)); // what the owner tells me is mirrored to the shared store, so a restart can't lose it
   every(1_000, "alerts", async () => { const { config } = await settings(); if (!config.paused) { await checkAlerts(client, config); await checkSessions(client); } });
-  every(15_000, "schedule", async () => { const { config } = await settings(); if (!config.paused) { await checkSchedule(client); await checkCards(client); } });
+  every(15_000, "schedule", async () => { const { config } = await settings(); if (!config.paused) { await checkSchedule(client); await checkCards(client); await checkReview(client); } });
   every(120_000, "milestones", async () => { const { config } = await settings(); if (!config.paused) await checkMilestones(client); });
   every(4_000, "jobs", () => checkJobs(client));
   every(1_000, "later", () => tickJobs(client, runLater)); // what the owner asked to happen at a time or after a delay

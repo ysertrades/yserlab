@@ -13,6 +13,8 @@ export const DEFAULTS = {
     daily: { on: false, channels: [], time: "17:30" },
     weekly: { on: false, channels: [], day: 5, time: "17:30" },
     monthly: { on: false, channels: [], time: "18:00" },
+    /** The weekly review: the week's numbers and patterns from the journal, with a short AI read. day 1 = Monday … 7 = Sunday. */
+    review: { on: false, channels: [], day: 7, time: "18:00", ai: true },
     /** Where the "Post to Discord" button on a card in the app sends it. */
     manual: { channels: [] },
     /** The look of the weekly and monthly cards: the same choices as the calendar's share panel. */
