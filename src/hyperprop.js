@@ -2,7 +2,7 @@ import { env } from "./env.js";
 import { log } from "./store.js";
 
 /**
- * HyperProp sync, while the app is closed: every 15 minutes the bot asks the app's `hyperprop` edge function to bring in newly closed trades
+ * HyperProp sync, while the app is closed: every 5 minutes the bot asks the app's `hyperprop` edge function to bring in newly closed trades
  * for everyone who picked accounts with auto-sync on. The function reads HyperProp with each person's Read only key and writes their
  * journal; the bot only rings the bell (with its service key) and logs failures.
  */
